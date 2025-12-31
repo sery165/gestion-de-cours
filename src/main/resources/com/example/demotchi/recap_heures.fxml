@@ -1,0 +1,21 @@
+<VBox spacing="20" alignment="CENTER" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demotchi.RecapHeuresController">
+    <Label text="Récapitulatif des Charges" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="labelNomEnseignant" text="Enseignant : ..." style="-fx-font-size: 16px;"/>
+
+    <GridPane hgap="20" vgap="10" alignment="CENTER">
+        <Label text="Type" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label text="Max autorisé" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="Restant" style="-fx-font-weight: bold;" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+        <Label text="Cours Magistraux (CM)" GridPane.rowIndex="1"/>
+        <Label fx:id="maxCM" text="0 h" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label fx:id="resteCM" text="0 h" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+        <Label text="Travaux Dirigés (TD)" GridPane.rowIndex="2"/>
+        <Label fx:id="maxTD" text="0 h" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+        <Label fx:id="resteTD" text="0 h" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <Button text="Retour" fx:id="btnRetour"/>
+</VBox>

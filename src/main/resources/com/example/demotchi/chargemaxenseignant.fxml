@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demotchi.ChargeMaxController"
+            prefHeight="550.0" prefWidth="750.0">
+    <children>
+        <VBox spacing="15" AnchorPane.topAnchor="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0">
+            <Label text="Paramétrage des Plafonds de Charge Horaire" style="-fx-font-size: 22px; -fx-font-weight: bold;" />
+            <Separator />
+            <GridPane hgap="20" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150" prefWidth="180" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+                <Label text="Enseignant :" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <ComboBox fx:id="enseignantComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Type de cours :" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="typeCoursComboBox" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Nombre d'heures max :" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="maxHeuresField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            </GridPane>
+
+            <HBox spacing="15">
+                <Button text="Enregistrer" onAction="#handleEnregistrerMaxCharge" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+                <Button text="Supprimer" onAction="#handleSupprimerMaxCharge" style="-fx-background-color: #e67e22; -fx-text-fill: white;" />
+                <Button text="Vider" onAction="#reinitialiserChamps" />
+            </HBox>
+
+            <TableView fx:id="chargeMaxTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50" />
+                    <TableColumn fx:id="colEnseignant" text="Enseignant" prefWidth="250" />
+                    <TableColumn fx:id="colType" text="Type de Cours" prefWidth="150" />
+                    <TableColumn fx:id="colMax" text="Plafond (Heures)" prefWidth="120" />
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+            </TableView>
+        </VBox>
+    </children>
+</AnchorPane>

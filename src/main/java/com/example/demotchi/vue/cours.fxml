@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.demotchi.controller.CoursController"
+            prefHeight="550.0" prefWidth="800.0">
+
+    <children>
+        <VBox spacing="10" padding="10"
+              AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10">
+
+            <!-- Titre -->
+            <Label text="Gestion des Cours"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <Separator/>
+
+            <!-- Sélection de l’UE -->
+            <HBox spacing="10">
+                <Label text="Unité d’Enseignement :" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="ueComboBox" promptText="Sélectionner une UE"/>
+                <Button text="Charger" fx:id="btnChargerUE"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Tableau des cours -->
+            <TableView fx:id="coursTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="colNomCours" text="Nom du cours" prefWidth="200"/>
+                    <TableColumn fx:id="colTypeCours" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="colNbHeures" text="Heures" prefWidth="100"/>
+                    <TableColumn fx:id="colEnseignant" text="Enseignant" prefWidth="200"/>
+                </columns>
+            </TableView>
+
+            <!-- Formulaire d’ajout / modification -->
+            <GridPane hgap="10" vgap="10" padding="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+
+                <Label text="Nom du cours :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nomCoursField" promptText="Nom du cours" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Type de cours :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="typeCoursComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="CM"/>
+                            <String fx:value="TD"/>
+                            <String fx:value="TP"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Nombre d’heures :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="heuresField" promptText="ex : 20" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Enseignant :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="enseignantComboBox" promptText="Sélectionner un enseignant"
+                          GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Boutons d’action (adaptés au contrôleur existant) -->
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Ajouter" fx:id="btnAjouter"/>
+                <Button text="Modifier" fx:id="btnModifier"/>
+                <Button text="Supprimer" fx:id="btnSupprimer"/>
+                <Button text="Réinitialiser" fx:id="btnReset"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Résumé -->
+            <HBox spacing="10">
+                <Label text="Nombre total d’heures pour cette UE :" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblTotalHeures" text="0"/>
+            </HBox>
+
+        </VBox>
+    </children>
+
+</AnchorPane>

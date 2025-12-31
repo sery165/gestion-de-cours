@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.demotchi.controller.AffectationController"
+            prefHeight="550.0" prefWidth="800.0">
+
+    <children>
+        <VBox spacing="10" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10">
+
+            <!-- Titre -->
+            <Label text="Gestion des Affectations d’Enseignants"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <Separator/>
+
+            <!-- Sélection UE et Type de cours -->
+            <HBox spacing="10">
+                <Label text="Unité d’Enseignement :" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="ueComboBox" promptText="Sélectionner une UE"/>
+
+                <Label text="Type de cours :" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="typeCoursComboBox" promptText="CM / TD / TP"/>
+            </HBox>
+
+            <!-- Sélection enseignant -->
+            <HBox spacing="10">
+                <Label text="Enseignant :" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="enseignantComboBox" promptText="Sélectionner un enseignant"/>
+            </HBox>
+
+            <!-- Champs d’heures -->
+            <GridPane hgap="10" vgap="10" padding="10">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="40"/>
+                    <ColumnConstraints percentWidth="60"/>
+                </columnConstraints>
+
+                <Label text="Nombre d’heures attribuées :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="heuresAttribueesField" promptText="ex : 20" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <!-- Boutons d’action (adaptés au contrôleur) -->
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Affecter" fx:id="btnAffecter"/>
+                <Button text="Modifier" fx:id="btnModifier"/>
+                <Button text="Supprimer" fx:id="btnSupprimer"/>
+                <Button text="Réinitialiser" fx:id="btnReset"/>
+            </HBox>
+
+            <Separator/>
+
+            <!-- Tableau des affectations -->
+            <Label text="Liste des Affectations" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <TableView fx:id="affectationTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="colUE" text="UE" prefWidth="200"/>
+                    <TableColumn fx:id="colTypeCours" text="Type de cours" prefWidth="120"/>
+                    <TableColumn fx:id="colEnseignant" text="Enseignant" prefWidth="200"/>
+                    <TableColumn fx:id="colHeuresAttribuees" text="Heures attribuées" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <!-- Résumé -->
+            <HBox spacing="10">
+                <Label text="Heures totales attribuées :" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblHeuresTotales" text="0"/>
+            </HBox>
+
+        </VBox>
+    </children>
+
+</AnchorPane>

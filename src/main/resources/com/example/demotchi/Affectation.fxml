@@ -1,0 +1,12 @@
+<VBox spacing="10" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demotchi.AffectationController">
+    <Label text="Nouvelle Affectation" style="-fx-font-size: 20;"/>
+
+    <ComboBox fx:id="enseignantCombo" promptText="Choisir Enseignant" onAction="#majReliquat"/>
+    <ComboBox fx:id="coursCombo" promptText="Choisir Cours" onAction="#majReliquat"/>
+
+    <TextField fx:id="heuresField" promptText="Heures à attribuer"/>
+
+    <Label fx:id="reliquatLabel" text="Reliquat : --" style="-fx-text-fill: blue;"/>
+
+    <Button text="Valider l'affectation" onAction="#handleValider"/>
+</VBox>

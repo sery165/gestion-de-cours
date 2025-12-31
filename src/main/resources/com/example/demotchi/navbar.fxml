@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demotchi.HelloController"
+            prefHeight="700.0" prefWidth="1000.0">
+
+    <left>
+        <VBox alignment="TOP_CENTER"
+              prefWidth="180.0"
+              spacing="10"
+              style="-fx-background-color: #2F4F4F; -fx-padding: 20;">
+
+            <children>
+                <Label text="MENU PRINCIPAL"
+                       style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+
+                <Button fx:id="btnAttribus"
+                        text="ATTRIBUS"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #5F9EA0; -fx-text-fill: white;"/>
+
+                <Button fx:id="btnCours"
+                        text="COURS"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #5F9EA0; -fx-text-fill: white;"/>
+
+                <Button fx:id="btnEnseignants"
+                        text="ENSEIGNANTS"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #5F9EA0; -fx-text-fill: white;"/>
+
+                <Button fx:id="btnTypesCours"
+                        text="TYPES COURS"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #5F9EA0; -fx-text-fill: white;"/>
+
+                <Button fx:id="btnChargeMaxEnseignant"
+                        text="ChargeMaxEnseignant"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #5F9EA0; -fx-text-fill: white;"/>
+
+
+                <Button fx:id="btnUE"
+                        text="UE"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #5F9EA0; -fx-text-fill: white;"/>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="centerContentArea" BorderPane.alignment="CENTER" style="-fx-padding: 10;">
+            <Label text="Bienvenue ! Veuillez sélectionner une option dans le menu." />
+        </StackPane>
+    </center>
+</BorderPane>

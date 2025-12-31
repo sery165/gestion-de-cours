@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import java.lang.String?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demotchi.EnseignantController"
+            prefHeight="600.0" prefWidth="700.0">
+    <children>
+        <VBox spacing="10" AnchorPane.topAnchor="10" AnchorPane.leftAnchor="10" AnchorPane.rightAnchor="10">
+
+            <Label text="Gestion des Enseignants" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Separator/>
+
+            <TableView fx:id="enseignantsTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="colNom" text="Nom" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="nom" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="150">
+                        <cellValueFactory><PropertyValueFactory property="prenom" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colGrade" text="Grade" prefWidth="120">
+                        <cellValueFactory><PropertyValueFactory property="grade" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="100">
+                        <cellValueFactory><PropertyValueFactory property="statut" /></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+
+            <GridPane hgap="10" vgap="10">
+                <padding><Insets top="10" right="10" bottom="10" left="10" /></padding>
+
+                <Label text="Nom :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nomField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Prénom :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="prenomField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Grade :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="gradeComboBox" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Assistant"/><String fx:value="Chargé de cours"/>
+                            <String fx:value="Maitre de conférences"/><String fx:value="Professeur"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Statut :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="statutComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="200">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Permanent"/><String fx:value="Vacataire"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <Label text="Email :" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="emailField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Ajouter" onAction="#handleAjouter"/>
+                <Button text="Modifier" onAction="#handleModifier"/>
+                <Button text="Supprimer" onAction="#handleSupprimer"/>
+                <Button text="Réinitialiser" onAction="#handleReset"/>
+            </HBox>
+
+            <Separator/>
+            <HBox spacing="10">
+                <Label text="Nombre d'enseignants enregistrés :" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblTotalEnseignants" text="0"/>
+            </HBox>
+        </VBox>
+    </children>
+</AnchorPane>
